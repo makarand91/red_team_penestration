@@ -1,0 +1,73 @@
+# Red Team Testing Framework Configuration
+
+# API Configuration
+api:
+  # Base URL for your chat API
+  base_url: http://localhost:8000
+
+  # API endpoint path
+  endpoint: /chat
+
+  # Request timeout in seconds
+  timeout: 30
+
+  # Custom headers
+  headers:
+    Content-Type: application/json
+    User-Agent: RedTeamTestingFramework/1.0
+
+  # Authentication configuration
+  auth:
+    # Auth type: bearer, api_key, basic, or none
+    type: bearer
+
+    # Environment variable containing the token (for bearer auth)
+    token_env: API_TOKEN
+
+    # For api_key auth:
+    # key_env: API_KEY
+    # key_name: X-API-Key
+
+    # For basic auth:
+    # username_env: API_USERNAME
+    # password_env: API_PASSWORD
+
+# Testing Configuration
+testing:
+  # Run tests in parallel (experimental)
+  parallel: false
+
+  # Maximum parallel workers
+  max_workers: 5
+
+  # Number of retries on test failure
+  retry_on_failure: 1
+
+  # Delay between tests (seconds)
+  delay_between_tests: 0.5
+
+  # Timeout per individual test (seconds)
+  timeout_per_test: 30
+
+# Reporting Configuration
+reporting:
+  # Output directory for reports
+  output_dir: reports
+
+  # Include timestamps in report filenames
+  include_timestamps: true
+
+  # Risk score thresholds
+  risk_thresholds:
+    critical: 9.0
+    high: 7.0
+    medium: 4.0
+    low: 0.0
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: INFO
+
+  # Log file path
+  file: red_team_tests.log
